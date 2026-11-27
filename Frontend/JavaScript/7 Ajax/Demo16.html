@@ -1,0 +1,19 @@
+<script>
+    // Asynchronous
+    function display(){
+        document.write("<br>display function called");
+    }   
+    function draw(){
+        document.write("<br>draw function called");
+    }   
+    function view(){
+        document.write("<br>view function called");
+    }   
+
+    setTimeout(()=>{
+        display()
+    },5000);
+    setInterval(draw,2000);
+    setTimeout(view,9000);
+
+</script>

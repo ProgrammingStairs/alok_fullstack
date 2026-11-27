@@ -1,0 +1,49 @@
+<!-- example showing the concept of callback  -->
+
+<script>
+    /*
+    function display(){
+        document.write("display function called");
+    }
+    display();
+    */
+   
+    /*
+    function display(num){
+        document.write("display function called : "+typeof num);
+    }
+    display(100);
+    */
+
+    /*
+    function display(callback){
+        document.write("display function called : "+typeof callback);
+        document.write("<br>"+callback);
+        callback();        
+    }
+    display(function draw(){
+        document.write("<br>This is an example of callback");
+    });
+    */
+
+    /*
+    function display(callback){
+        document.write("display function called : "+typeof callback);
+        document.write("<br>"+callback);
+        callback();        
+    }
+    display(()=>{
+        document.write("<br>This is an example of callback");
+    });
+    */
+
+    function draw(){
+        document.write("<br>This is an example of callback");
+    }
+    function display(callback){
+        document.write("display function called : "+typeof callback);
+        document.write("<br>"+callback);
+        callback();        
+    }
+    display(draw);
+</script>

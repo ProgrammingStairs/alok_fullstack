@@ -1,0 +1,36 @@
+<!-- example showing the concept of callback  -->
+
+<script>
+    /*
+    // normal synchronous flow
+    function gotoroom(){
+        document.write("<br>gotoroom");
+    }
+    function removegarbage(){
+        document.write("<br>removegarbage");
+    }
+    function wonprize(){
+        document.write("<br>wonprize");
+    }
+
+    gotoroom();
+    removegarbage();
+    wonprize();
+    */    
+
+    // synchronous callback flow
+    function gotoroom(callback){
+        document.write("<br>gotoroom");
+        callback(wonprize);
+    }
+    function removegarbage(callback){
+        document.write("<br>removegarbage");
+        callback();
+    }
+    function wonprize(){
+        document.write("<br>wonprize");
+    }
+
+    gotoroom(removegarbage);
+
+</script>
