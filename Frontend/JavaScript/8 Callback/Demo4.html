@@ -1,0 +1,20 @@
+<!-- example showing the concept of callback  -->
+<!-- Asynchronous callback -->
+<script>
+var myFun1 = function(){
+    document.write("myFun1 called...<br>");
+}
+var myFun2 = function(){
+    document.write("myFun2 called...<br>");
+}
+
+function printData(callback1,callback2){
+    document.write("printData method called 1<br>");
+    setTimeout(callback1,3000);
+    document.write("printData method called 2<br>");
+    callback2();
+    document.write("printData method called 3<br>");
+}
+
+printData(myFun1,myFun2);
+</script>

@@ -1,0 +1,26 @@
+<!-- example showing the concept of callback  -->
+<script>
+    function operation(callback,l,m,operator){
+        var res;
+        switch(operator){
+            case "+" : res = l+m;  break;
+            case "-" : res = l-m;  break;
+            case "*" : res = l*m;  break;
+            case "/" : res = l/m;  break;
+            case "%" : res = l%m;  break;
+            default: res = "Invalid operator"; break;
+        }
+        return callback(res);
+    }
+    var x = 100;
+    var y = 200;
+    var result = function(res){
+        return res;
+    }
+    document.write("<br>Addition : "+operation(result,x,y,"+"));
+    document.write("<br>Subtraction : "+operation(result,x,y,"-"));
+    document.write("<br>Multiplication : "+operation(result,x,y,"*"));
+    document.write("<br>Division : "+operation(result,x,y,"/"));
+    document.write("<br>Modulus : "+operation(result,x,y,"%"));
+
+</script>

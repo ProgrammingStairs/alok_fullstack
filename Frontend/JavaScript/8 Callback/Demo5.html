@@ -1,0 +1,14 @@
+<!-- example showing the concept of callback  -->
+<script>
+    function result(callback,p,q){
+        document.write("Result function called...");
+        callback(p,q);
+    }
+    var x = 100;
+    var y = 234;
+    var calculate = function(a,b){
+        document.write("Sum : "+(a+b));
+    }
+    result(calculate,x,y);
+</script>
+

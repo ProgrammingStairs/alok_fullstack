@@ -1,0 +1,30 @@
+<!-- example showing the concept of callback  -->
+ <!--callback hell (Pyramid of doom)  -->
+<script>
+    var a = 67;
+    var b = 32;
+    function addition(x,y,callback){
+        document.write("<br>Addition : "+(x+y));
+        callback(true);
+    }
+    function subtraction(x,y,callback){
+        document.write("<br>Subtraction : "+(x-y));
+        callback(false);
+    }
+    function multiplication(x,y,callback){
+        document.write("<br>Multiplication : "+(x*y));
+        callback();
+    }
+    
+    addition(a,b,(value)=>{
+        if(value){
+            subtraction(a,b,(value)=>{
+                if(!value){
+                    multiplication(a,b,()=>{
+                        document.write("<br>End of program");
+                    });
+                }
+            });
+        }
+    });
+</script>

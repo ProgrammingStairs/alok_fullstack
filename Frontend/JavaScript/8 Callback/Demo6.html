@@ -1,0 +1,48 @@
+<!-- example showing the concept of callback  -->
+<html>
+    <head>
+        <title>Home</title>
+        <script>
+            function result(callback,p,q){
+                callback(p,q);
+            }
+            var x = 100;
+            var y = 234;
+            var calculate = function(a,b){
+                document.getElementById("res").innerHTML="Result : "+(a+b);
+            }
+            function draw(){
+                var x = parseInt(document.getElementById("num1").value);
+                var y = parseInt(document.getElementById("num2").value);
+                result(calculate,x,y);
+                return false;
+            }
+        </script>    
+    </head>
+    <body>
+        <h2>Sum Example</h2>
+        <form  action="" onsubmit="return draw()">
+        <input 
+            type="text"
+            placeholder="Enter First Number"
+            id="num1"
+            required    
+        ><br>
+        <input 
+            type="text"
+            placeholder="Enter Second Number"
+            id="num2"
+            required    
+        ><br>
+        <input 
+            type="submit"
+            value="Calculate"
+        >        
+        <input 
+            type="reset"
+            value="Reset"
+        >
+        </form>
+        <h2 id="res">Result : 0</h2>
+    </body>
+</html>
