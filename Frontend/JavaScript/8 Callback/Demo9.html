@@ -1,0 +1,22 @@
+<!-- example showing the concept of callback  -->
+ <!--callback hell (Pyramid of doom)  -->
+<script>
+
+var num = 10;
+function display(n,callback){
+    document.write("<br>num : "+n);
+    callback(n+2,(n,callback)=>{
+        document.write("<br>num : "+n);
+        callback(n+2,()=>{
+            document.write("<br>End of program");
+        })
+    });
+}
+display(num,(num,callback)=>{
+    document.write("<br>num : "+num);
+    callback(num+2,(num,callback)=>{
+        document.write("<br>num : "+num);
+        callback();
+    });
+});
+</script>

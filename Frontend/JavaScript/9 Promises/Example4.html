@@ -1,0 +1,13 @@
+<script>
+    // console.log(typeof Promise);
+    var obj = new Promise((resolve,reject)=>{
+        // resolve("Resolve occurs");
+        reject(new Error("Reject occurs"));
+    });
+    obj.then(function(msg){
+        console.log(msg);
+    },function(errorObj){
+        console.log(errorObj);
+        console.log(errorObj.message);
+    });
+</script>

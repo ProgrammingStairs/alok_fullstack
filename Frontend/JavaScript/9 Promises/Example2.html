@@ -1,0 +1,12 @@
+<script>
+    // console.log(typeof Promise);
+    var obj = new Promise((resolve,reject)=>{
+        // resolve();
+        reject();
+    });
+    obj.then(function(){
+        console.log("Resolve is going to be handeled");
+    },function(){
+        console.log("Rejected is going to be handeled");
+    });
+</script>
