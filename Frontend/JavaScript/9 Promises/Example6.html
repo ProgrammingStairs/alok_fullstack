@@ -1,0 +1,14 @@
+<script>
+    var obj = new Promise((resolve,reject)=>{
+        resolve("Task completed");
+        // reject("error occurs");
+    });
+    obj.then((msgResolve)=>{
+        document.write(msgResolve+"<br>");
+    }).catch((msgReject)=>{
+        document.write(msgReject+"<br>");
+    }).finally(()=>{
+        document.write("Executes whether error occurs or not ");
+    });
+
+</script>

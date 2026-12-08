@@ -1,0 +1,21 @@
+<script>
+
+    var executor = (resolve,reject)=>{
+        resolve("Task completed");
+        // reject("error occurs");
+    };
+    var resolveFun = (msgResolve)=>{
+        document.write(msgResolve+"<br>");
+    };
+    var rejectFun = (msgReject)=>{
+        document.write(msgReject+"<br>");
+    };
+
+    var obj = new Promise(executor);
+    obj.then(resolveFun)
+        .catch(rejectFun)
+            .finally(()=>{
+                document.write("Executes whether error occurs or not ");
+            });
+
+</script>
