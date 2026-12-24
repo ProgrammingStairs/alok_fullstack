@@ -1,0 +1,20 @@
+<script>
+    function display(num){
+        return new Promise((resolve,reject)=>{
+            if(num<=100)
+                resolve(num*num);
+            else
+                reject("Try again..!!");
+        });            
+    }
+    var num = 25;
+    display(num).then((res)=>{
+        display(res).then((res)=>{
+            console.log("Result : ",res);
+        }).catch((errorMessage)=>{
+            console.log("catch : "+errorMessage);
+        }); 
+    }).catch((errorMessage)=>{
+        console.log("catch : "+errorMessage);
+    });
+</script>

@@ -1,0 +1,31 @@
+<script>
+    function number(num){
+        return new Promise((resolve,reject)=>{
+            resolve(num+2);
+        });
+    }
+
+    var num=10;
+    document.write("<br>num : "+num);
+    number(num).then((n)=>{
+        document.write("<br>num : "+n);
+        number(n).then((n)=>{
+            document.write("<br>num : "+n);
+            number(n).then((n)=>{
+                document.write("<br>num : "+n);
+                number(n).then((n)=>{
+                    document.write("<br>num : "+n);
+                    document.write("<br>End of program");
+                }).catch((errorMsg)=>{
+                    console.log(errorMsg);
+                });
+            }).catch((errorMsg)=>{
+                console.log(errorMsg);
+            });
+        }).catch((errorMsg)=>{
+            console.log(errorMsg);
+        });    
+    }).catch((errorMsg)=>{
+        console.log(errorMsg);
+    });
+</script>

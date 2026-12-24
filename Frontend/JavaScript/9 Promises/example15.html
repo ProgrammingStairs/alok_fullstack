@@ -1,0 +1,21 @@
+<script>
+function display(){
+    return new Promise((resolve,reject)=>{
+        reject(5);
+    });
+}
+var x = display().then((n)=>{
+    return n;
+}).catch((errorMsg)=>{
+    console.log("Error Message : "+errorMsg);
+    return errorMsg;
+});
+
+console.log(""+x);
+x.then((n)=>{
+    document.write("n : "+n);
+}).catch((errorMsg)=>{
+    console.log("Error Message : "+errorMsg);
+});
+
+</script>
