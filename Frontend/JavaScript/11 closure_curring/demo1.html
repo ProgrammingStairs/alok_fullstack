@@ -1,0 +1,70 @@
+<script>
+    // function outerFunction(){
+    //     console.log("outerFunction called..!!");
+    //     function innerFunction(){
+    //         console.log("innerFunction called..!!");
+    //     }
+    //     innerFunction();
+    // }
+    // outerFunction();
+
+
+    // function outerFunction(){
+    //     console.log("outerFunction called..!!");
+    //     function innerFunction(){
+    //         return "innerFunction called..!!";
+    //     }
+    //     console.log(innerFunction());
+    // }
+    // outerFunction();
+
+
+    // function outerFunction(){
+    //     console.log("outerFunction called..!!");
+    //     function innerFunction(){
+    //         console.log("innerFunction called..!!");
+    //     }
+    //     return innerFunction;
+    // }
+    // var x = outerFunction();
+    // x();
+
+
+    // function outerFunction(){
+    //     console.log("outerFunction called..!!");
+    //     return function innerFunction(){
+    //         console.log("innerFunction called..!!");
+    //     }
+    // }
+    // var x = outerFunction();
+    // x();    
+
+
+//    function outerFunction(){
+//         var fname="Andrew"
+//         return function innerFunction(lname){
+//             console.log(`Hello ${fname} ${lname}`);
+//         }
+//     }
+//     var x = outerFunction();
+//     x("Anderson");    
+
+
+//    function outerFunction(fname){
+//         return function innerFunction(lname){
+//             console.log(`Hello ${fname} ${lname}`);
+//         }
+//     }
+//     var x = outerFunction("Andrew");
+//     x("Anderson");    
+
+
+   function outerFunction(num1){
+        return function innerFunction(num2){
+            return num1*num2;
+        }
+    }
+    var x = outerFunction(123);
+    console.log("Result : "+x(5432));    
+
+</script>
