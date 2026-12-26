@@ -1,0 +1,30 @@
+<script>
+    function demo1(n){
+        return new Promise((resolve,reject)=>{
+            if(n<100)
+                resolve(n+n);
+            else
+                reject(n*n);
+        });
+    }
+    function demo2(n){
+        return new Promise((resolve,reject)=>{
+            if(n>=100)
+                reject(n*n);
+            else
+                reject(n+n);
+        });
+    }
+
+    var n = 5;
+    async function display(){
+        try{
+            var x = await demo1(n);
+            var y = await demo2(x);
+            console.log("----->"+y);
+        }catch(error){
+            console.log("Error : "+error);
+        }
+    }
+    display();
+</script>

@@ -1,0 +1,18 @@
+<script>
+    function demo1(n){
+        return new Promise((resolve,reject)=>{
+            n<100 ? resolve(n+n) : reject(n*n);
+        });
+    }
+    var n = 75;
+    async function display(){
+        try{
+            var x = await demo1(n);
+            var y = await demo1(x);
+            console.log("----->"+y);
+        }catch(error){
+            console.log("Error : "+error);
+        }
+    }
+    display();
+</script>

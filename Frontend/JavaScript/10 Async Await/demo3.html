@@ -1,0 +1,25 @@
+<script>
+    function working(){
+        console.log("working...");    
+    }
+    function foodReceived(){
+        return new Promise((resolve,reject)=>{
+            setTimeout(()=>{
+                resolve("Food Received");
+            },6000);
+        });
+    }
+    async function orderFood(){
+        try{
+            console.log("Ordering Food...");
+            var x = await foodReceived();
+            console.log(x);
+            console.log("Again start working...");
+        }catch(error){
+            console.log("Error : "+error);
+        }
+    }
+    working();
+    orderFood();
+    working();
+</script>

@@ -1,0 +1,27 @@
+<script>
+    function gotoroom(){
+        return new Promise((resolve,reject)=>{
+            // resolve("gotoroom");
+            reject("reject gotoroom");
+        })
+    }
+    function removegarbage(){
+        return new Promise((resolve,reject)=>{
+            // resolve("removegarbage");
+            reject("reject removegarbage");
+        })
+    }
+    function wonprize(){
+        return new Promise((resolve,reject)=>{
+            // resolve("wonprize");
+            reject("reject-wonprize");
+        })
+    }
+
+    var x = Promise.any([gotoroom(),removegarbage(),wonprize()]);
+    x.then((message)=>{
+        console.log(message);
+    }).catch((msg)=>{
+        console.log("Error msg : "+msg); 
+    });
+</script>

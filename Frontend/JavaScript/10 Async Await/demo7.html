@@ -1,0 +1,18 @@
+<script>
+    async function display(){
+        try{
+            var response = await fetch("https://jsonplaceholder.typicode.com/posts");
+            var data = await response.json();
+            var table = `<table border='1' cellspacing='0' callpadding='8'><tr><th>UserId</th><th>Id</th><th>Title</th><th>Body</th></tr>`
+                data.forEach(element => {
+                    table+=`<tr><td>${element.userId}</td><td>${element.id}</td><td>${element.title}</td><td>${element.body}</td></tr>`;
+                });        
+            table+=`</table>`;
+            document.getElementById("show").innerHTML=table;
+        }catch(error){
+            console.log(error);
+        };
+    }
+    display();
+</script>
+<p id="show"></p>

@@ -1,0 +1,26 @@
+<!-- Example showing the concept of fetch api | fetch() method with async await -->
+<script>
+        async function myFun(){
+            try{
+                var obj = {
+                    "userId":101,
+                    "id":1001,
+                    "title":'This is an example of async await',
+                    "body":'This is the example of async await'
+                }
+                    var response = await fetch("https://jsonplaceholder.typicode.com/posts",{
+                        method : "POST",
+                        headers : {
+                            'Content-Type' : 'Application/json'
+                        },
+                        body : JSON.stringify(obj)
+                    });
+                    var data = await response.json();
+                    console.log(data);
+                    console.log(response.status);                       
+            }catch(errorMsg){
+                        console.log(errorMsg);
+            }      
+        }
+    myFun();
+</script>
